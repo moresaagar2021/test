@@ -1,13 +1,14 @@
 
 <?php
-$pageTitle = 'YogaWithShalaka | Transform Your Body & Mind';
-$pageDescription = 'Experience yoga with Shalaka, a professional yoga trainer with over 10 years of experience and 2,000+ people trained. Discover yoga, meditation and mindful living.';
+$pageTitle = 'YogaWithShalaka | Yoga, Wellness & Mindful Living';
+$pageDescription = 'Join YogaWithShalaka for guided yoga and wellness sessions. Learn from an experienced yoga trainer with 10+ years of experience and 2000+ people trained.';
 
 $mobile = '919922941565';
+$whatsappLink = 'https://wa.me/' . $mobile;
 
-function whatsappLink($message = 'Hello Shalaka! I would like to know more about your yoga classes.') {
-    global $mobile;
-    return 'https://wa.me/' . $mobile . '?text=' . urlencode($message);
+function yogaWhatsApp($message = 'Hello Shalaka! I would like to know more about your yoga classes.') {
+    global $whatsappLink;
+    return $whatsappLink . '?text=' . urlencode($message);
 }
 ?>
 
@@ -15,1040 +16,944 @@ function whatsappLink($message = 'Hello Shalaka! I would like to know more about
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title><?= htmlspecialchars($pageTitle) ?></title>
 <meta name="description" content="<?= htmlspecialchars($pageDescription) ?>">
-<meta name="theme-color" content="#17152D">
+<meta name="theme-color" content="#123C3A">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
 <style>
 :root {
-    --navy: #17152D;
-    --navy-light: #24213F;
-    --purple: #8173DA;
-    --lavender: #EEEAFE;
-    --coral: #FF8C78;
-    --cream: #FAF9F6;
-    --white: #FFFFFF;
-    --text: #656477;
-    --green: #B8D8B0;
+    --primary:#123C3A;
+    --primary2:#205B53;
+    --orange:#E87952;
+    --peach:#F6D9CA;
+    --cream:#FFF9F0;
+    --sage:#B5C9B1;
+    --text:#5E6962;
+    --white:#fff;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* {box-sizing:border-box;margin:0;padding:0;}
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-behavior:smooth;
+    scroll-padding-top:85px;
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
-    color: var(--text);
-    overflow-x: hidden;
-    background: white;
+    font-family:'DM Sans',sans-serif;
+    color:var(--text);
+    overflow-x:hidden;
+    background:var(--cream);
 }
 
-h1, h2, h3, h4, h5 {
-    font-family: 'Manrope', sans-serif;
+h1,h2,h3,h4,h5 {
+    font-family:'DM Sans',sans-serif;
 }
 
-section {
-    padding: 100px 0;
-}
+section {padding:95px 0;}
 
 .section-tag {
-    color: var(--purple);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    display: inline-block;
-    margin-bottom: 17px;
+    display:inline-block;
+    color:var(--orange);
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:15px;
 }
 
 .section-heading {
-    color: var(--navy);
-    font-size: clamp(2.2rem, 4vw, 3.4rem);
-    font-weight: 800;
-    line-height: 1.2;
+    font-size:clamp(30px,4vw,48px);
+    color:var(--primary);
+    font-weight:800;
+    line-height:1.2;
 }
 
 .section-subtitle {
-    max-width: 650px;
-    line-height: 1.9;
-    margin: 18px auto 0;
+    max-width:650px;
+    margin:15px auto 0;
+    line-height:1.9;
 }
 
-.highlight {
-    color: var(--purple);
+.serif {
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:500;
 }
 
-.yoga-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: var(--purple);
-    color: white;
-    padding: 15px 27px;
-    text-decoration: none;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 700;
-    border: 2px solid var(--purple);
-    transition: .3s;
+.btn-yoga {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:14px 25px;
+    border-radius:50px;
+    background:var(--orange);
+    color:white;
+    border:2px solid var(--orange);
+    font-weight:700;
+    font-size:14px;
+    text-decoration:none;
+    transition:.35s;
 }
 
-.yoga-btn:hover {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: white;
-    transform: translateY(-3px);
+.btn-yoga:hover {
+    background:var(--primary);
+    border-color:var(--primary);
+    color:white;
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px #123c3a35;
 }
 
-.yoga-btn-coral {
-    background: var(--coral);
-    border-color: var(--coral);
-    color: var(--navy);
+.btn-light-yoga {
+    background:transparent;
+    border-color:rgba(255,255,255,.5);
+    color:white;
 }
 
-.yoga-btn-coral:hover {
-    background: white;
-    border-color: white;
-    color: var(--navy);
-}
-
-.yoga-btn-outline {
-    background: transparent;
-    color: var(--navy);
-    border-color: #d6d2e7;
-}
-
-.yoga-btn-outline:hover {
-    color: white;
+.btn-light-yoga:hover {
+    background:white;
+    color:var(--primary);
+    border-color:white;
 }
 
 /* NAVBAR */
 
-.main-navbar {
-    background: rgba(255,255,255,.96);
-    padding: 16px 0;
-    box-shadow: 0 3px 20px rgba(23,21,45,.05);
-    backdrop-filter: blur(12px);
+.navbar {
+    background:rgba(255,249,240,.96);
+    padding:15px 0;
+    backdrop-filter:blur(15px);
+    box-shadow:0 3px 20px #123c3a0d;
+    transition:.3s;
+}
+
+.navbar.scrolled {
+    padding:10px 0;
+    box-shadow:0 5px 25px #123c3a20;
 }
 
 .brand {
-    text-decoration: none;
-    color: var(--navy);
-    font-size: 24px;
-    font-family: 'Manrope', sans-serif;
-    font-weight: 800;
-    letter-spacing: -1px;
+    text-decoration:none;
+    color:var(--primary);
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1px;
 }
 
-.brand span {
-    color: var(--purple);
-}
+.brand span {color:var(--orange);}
 
 .brand small {
-    display: block;
-    font-size: 9px;
-    letter-spacing: 3px;
-    font-weight: 700;
-    color: #89869D;
+    display:block;
+    font-size:9px;
+    letter-spacing:3px;
+    color:#75847B;
 }
 
-.main-navbar .nav-link {
-    color: var(--navy);
-    font-weight: 700;
-    font-size: 13px;
-    margin: 0 8px;
-    transition: .3s;
+.navbar .nav-link {
+    color:var(--primary);
+    font-size:13px;
+    font-weight:700;
+    padding:12px 11px!important;
+    transition:.3s;
 }
 
-.main-navbar .nav-link:hover {
-    color: var(--purple);
-}
+.navbar .nav-link:hover {color:var(--orange);}
 
 .nav-cta {
-    background: var(--navy);
-    color: white !important;
-    padding: 12px 22px !important;
-    border-radius: 8px;
+    background:var(--primary);
+    color:white!important;
+    border-radius:30px;
+    padding:12px 22px!important;
 }
 
 .nav-cta:hover {
-    background: var(--purple);
+    background:var(--orange);
+    color:white!important;
 }
 
 /* HERO */
 
 .hero {
-    padding: 140px 0 100px;
-    background: var(--navy);
-    position: relative;
-    overflow: hidden;
-    color: white;
+    min-height:730px;
+    padding:145px 0 90px;
+    background:var(--primary);
+    color:white;
+    position:relative;
+    overflow:hidden;
 }
 
 .hero::before {
-    content: '';
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    background: rgba(129,115,218,.18);
-    top: -200px;
-    right: -120px;
-    filter: blur(10px);
+    content:"";
+    position:absolute;
+    width:550px;
+    height:550px;
+    background:#E8795220;
+    border-radius:50%;
+    right:-150px;
+    top:-180px;
+    animation:float 8s ease-in-out infinite;
 }
 
 .hero::after {
-    content: '';
-    position: absolute;
-    width: 250px;
-    height: 250px;
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 50%;
-    bottom: -120px;
-    left: -70px;
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    border:1px solid #ffffff20;
+    border-radius:50%;
+    left:-150px;
+    bottom:-130px;
+    animation:float 9s ease-in-out infinite reverse;
 }
 
-.hero-content {
-    position: relative;
-    z-index: 2;
-}
+.hero-content {position:relative;z-index:2;}
 
-.hero-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--green);
-    font-size: 12px;
-    letter-spacing: 3px;
-    font-weight: 800;
-    margin-bottom: 24px;
-}
-
-.hero-label i {
-    font-size: 18px;
+.hero-tag {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    color:var(--peach);
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:25px;
+    animation:fadeDown 1s both;
 }
 
 .hero h1 {
-    font-size: clamp(3.1rem, 6vw, 5.5rem);
-    font-weight: 800;
-    line-height: 1.12;
-    color: white;
-    letter-spacing: -3px;
-    margin-bottom: 25px;
+    font-size:clamp(45px,6vw,76px);
+    line-height:1.13;
+    font-weight:800;
+    letter-spacing:-3px;
+    margin-bottom:25px;
+    animation:fadeUp 1s .15s both;
 }
 
 .hero h1 span {
-    color: var(--coral);
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-weight: 500;
+    color:var(--peach);
+    font-family:'Playfair Display',serif;
+    font-style:italic;
 }
 
 .hero-description {
-    max-width: 530px;
-    color: #C6C3D7;
-    line-height: 1.9;
-    font-size: 16px;
-    margin-bottom: 32px;
+    color:#D2E0D8;
+    max-width:520px;
+    font-size:16px;
+    line-height:1.9;
+    animation:fadeUp 1s .3s both;
+}
+
+.hero-buttons {
+    margin-top:30px;
+    animation:fadeUp 1s .45s both;
 }
 
 .hero-image-wrap {
-    position: relative;
-    z-index: 2;
-    padding: 15px;
+    position:relative;
+    padding:15px;
+    animation:zoomIn 1.2s .2s both;
 }
 
 .hero-image {
-    width: 100%;
-    height: 520px;
-    object-fit: cover;
-    border-radius: 180px 180px 18px 18px;
-    border: 7px solid rgba(255,255,255,.12);
+    width:100%;
+    height:520px;
+    object-fit:cover;
+    border-radius:48% 48% 15px 15px;
+    border:7px solid #ffffff20;
+    box-shadow:0 30px 70px #0003;
 }
 
-.hero-float {
-    position: absolute;
-    bottom: 45px;
-    left: -10px;
-    background: white;
-    color: var(--navy);
-    padding: 19px 22px;
-    border-radius: 12px;
-    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+.hero-badge {
+    position:absolute;
+    bottom:40px;
+    left:-10px;
+    padding:20px 25px;
+    background:var(--cream);
+    color:var(--primary);
+    border-radius:15px;
+    box-shadow:0 15px 40px #0003;
+    animation:float 5s infinite;
 }
 
-.hero-float strong {
-    display: block;
-    font-size: 23px;
-    color: var(--purple);
+.hero-badge strong {
+    display:block;
+    font-size:30px;
+    color:var(--orange);
 }
 
-.hero-float small {
-    font-size: 12px;
-    color: #747185;
-}
+.hero-badge small {font-weight:700;}
 
 .hero-trust {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-    margin-top: 32px;
-    font-size: 13px;
-    color: #D6D3E5;
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    margin-top:32px;
+    font-size:12px;
+    color:#D6E3DB;
 }
 
-.hero-trust i {
-    color: var(--green);
-    margin-right: 6px;
-}
+.hero-trust i {color:var(--sage);}
 
-/* STATISTICS */
+/* STATS */
 
 .stats {
-    background: var(--coral);
-    padding: 30px 0;
+    background:var(--peach);
+    padding:30px 0;
 }
 
 .stat {
-    text-align: center;
-    padding: 12px;
-    border-right: 1px solid rgba(23,21,45,.15);
+    text-align:center;
+    border-right:1px solid #123c3a25;
 }
 
-.stat:last-child {
-    border: none;
-}
+.stat:last-child {border:0;}
 
 .stat h2 {
-    color: var(--navy);
-    font-size: 39px;
-    font-weight: 800;
-    margin-bottom: 3px;
+    color:var(--primary);
+    font-size:40px;
+    font-weight:800;
 }
 
 .stat p {
-    color: #51455A;
-    font-size: 13px;
-    font-weight: 700;
-    margin: 0;
+    font-size:13px;
+    color:var(--primary);
+    font-weight:700;
+    margin:0;
 }
 
 /* ABOUT */
 
-.about-section {
-    background: var(--cream);
+.about {background:var(--cream);}
+
+.about-image-wrap {position:relative;}
+
+.about-image {
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    border-radius:18px;
 }
 
-.about-photo {
-    position: relative;
+.about-stamp {
+    position:absolute;
+    right:-15px;
+    bottom:25px;
+    padding:20px;
+    border-radius:15px;
+    background:var(--orange);
+    color:white;
 }
 
-.about-photo img {
-    width: 100%;
-    height: 520px;
-    object-fit: cover;
-    border-radius: 15px;
+.about-stamp strong {
+    display:block;
+    font-size:30px;
 }
 
-.about-badge {
-    position: absolute;
-    right: -15px;
-    bottom: 25px;
-    padding: 20px;
-    background: var(--purple);
-    color: white;
-    border-radius: 12px;
+.about-content p {
+    line-height:1.95;
+    margin-top:18px;
 }
 
-.about-badge strong {
-    font-size: 27px;
-    display: block;
+.about-point {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin:17px 0;
+    color:var(--primary);
+    font-weight:700;
+    font-size:14px;
 }
 
-.about-text {
-    padding-left: 45px;
-}
-
-.about-text p {
-    line-height: 1.95;
-}
-
-.about-feature {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    margin: 19px 0;
-    color: var(--navy);
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.about-feature i {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    background: var(--lavender);
-    color: var(--purple);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.about-point i {
+    width:40px;
+    height:40px;
+    background:var(--peach);
+    color:var(--primary);
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font-size:19px;
 }
 
 /* PROGRAMS */
 
-.programs-section {
-    background: white;
-}
+.programs {background:#F3F7F0;}
 
 .program-card {
-    background: var(--cream);
-    border: 1px solid #F0EDF6;
-    border-radius: 15px;
-    padding: 32px 28px;
-    height: 100%;
-    transition: .35s;
+    padding:32px;
+    background:white;
+    border-radius:18px;
+    height:100%;
+    border:1px solid #E6EDE4;
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.program-card::after {
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:var(--peach);
+    right:-50px;
+    bottom:-50px;
+    transition:.4s;
 }
 
 .program-card:hover {
-    background: var(--navy);
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(23,21,45,.15);
+    transform:translateY(-10px);
+    background:var(--primary);
+    box-shadow:0 20px 40px #123c3a20;
 }
 
 .program-card:hover h3,
-.program-card:hover p {
-    color: white;
+.program-card:hover p {color:white;}
+
+.program-card:hover .program-icon {
+    background:var(--orange);
+    color:white;
 }
 
+.program-card:hover::after {transform:scale(2);}
+
 .program-icon {
-    width: 65px;
-    height: 65px;
-    background: var(--lavender);
-    color: var(--purple);
-    border-radius: 13px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 29px;
-    margin-bottom: 23px;
+    width:62px;
+    height:62px;
+    display:grid;
+    place-items:center;
+    background:var(--peach);
+    color:var(--primary);
+    border-radius:16px;
+    font-size:27px;
+    margin-bottom:22px;
+    transition:.3s;
 }
 
 .program-card h3 {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--navy);
-    margin-bottom: 13px;
+    color:var(--primary);
+    font-size:20px;
+    font-weight:800;
 }
 
 .program-card p {
-    font-size: 14px;
-    line-height: 1.9;
-    margin: 0;
+    font-size:14px;
+    line-height:1.9;
+    margin:12px 0 0;
+    position:relative;
+    z-index:2;
 }
 
 /* BENEFITS */
 
-.benefits-section {
-    background: var(--lavender);
+.benefits {background:var(--cream);}
+
+.benefit-photo {
+    width:100%;
+    height:520px;
+    object-fit:cover;
+    border-radius:20px;
 }
 
-.benefit-image img {
-    width: 100%;
-    height: 540px;
-    object-fit: cover;
-    border-radius: 15px;
-}
-
-.benefit-row {
-    display: flex;
-    gap: 17px;
-    margin: 25px 0;
+.benefit-item {
+    display:flex;
+    gap:16px;
+    margin:24px 0;
 }
 
 .benefit-icon {
-    width: 48px;
-    min-width: 48px;
-    height: 48px;
-    background: white;
-    color: var(--purple);
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 21px;
+    min-width:50px;
+    height:50px;
+    background:var(--peach);
+    color:var(--primary);
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    font-size:22px;
 }
 
-.benefit-row h4 {
-    color: var(--navy);
-    font-size: 16px;
-    font-weight: 800;
-    margin-bottom: 7px;
+.benefit-item h4 {
+    color:var(--primary);
+    font-size:16px;
+    font-weight:800;
 }
 
-.benefit-row p {
-    font-size: 13px;
-    line-height: 1.8;
-    margin: 0;
+.benefit-item p {
+    font-size:13px;
+    line-height:1.8;
+    margin:0;
 }
 
 /* SCHEDULE */
 
-.schedule-section {
-    background: var(--navy);
-    color: white;
+.schedule {
+    background:var(--primary);
+    color:white;
 }
 
-.schedule-section .section-heading {
-    color: white;
+.schedule .section-heading {color:white;}
+
+.schedule .section-subtitle {color:#D2E0D8;}
+
+.schedule-box {
+    background:white;
+    border-radius:16px;
+    overflow:auto;
 }
 
-.schedule-section .section-subtitle {
-    color: #C8C5D9;
+.schedule-box table {
+    min-width:480px;
+    margin:0;
 }
 
-.schedule-table {
-    background: white;
-    border-radius: 14px;
-    overflow: hidden;
-    color: var(--navy);
+.schedule-box th {
+    background:var(--orange);
+    color:white;
+    padding:18px;
+    font-size:13px;
 }
 
-.schedule-table table {
-    margin: 0;
-    min-width: 480px;
-}
-
-.schedule-table th {
-    background: var(--coral);
-    padding: 18px;
-    color: var(--navy);
-    font-size: 13px;
-}
-
-.schedule-table td {
-    padding: 17px 18px;
-    border-bottom: 1px solid #eee;
-    font-size: 13px;
-    vertical-align: middle;
-}
-
-.schedule-table tr:last-child td {
-    border: none;
+.schedule-box td {
+    padding:17px;
+    font-size:13px;
+    color:var(--primary);
+    border-bottom:1px solid #eee;
 }
 
 .schedule-note {
-    color: #C6C3D7;
-    font-size: 12px;
-    margin-top: 16px;
+    color:#CFDCD5;
+    font-size:12px;
+    margin-top:15px;
 }
 
 /* GALLERY */
 
-.gallery-section {
-    background: var(--cream);
+.gallery {background:#F3F7F0;}
+
+.gallery-image {
+    height:260px;
+    width:100%;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.6s;
 }
 
-.gallery-img {
-    width: 100%;
-    height: 270px;
-    object-fit: cover;
-    border-radius: 13px;
-    transition: .4s;
-}
+.gallery-image:hover {transform:scale(1.07);}
 
 .gallery-item {
-    overflow: hidden;
-    border-radius: 13px;
-}
-
-.gallery-item:hover img {
-    transform: scale(1.06);
+    overflow:hidden;
+    border-radius:15px;
 }
 
 /* TESTIMONIALS */
 
-.testimonial-section {
-    background: white;
+.testimonials {background:var(--cream);}
+
+.review-card {
+    background:white;
+    padding:32px;
+    border-radius:17px;
+    height:100%;
+    box-shadow:0 8px 25px #123c3a08;
+    transition:.3s;
 }
 
-.testimonial-card {
-    background: var(--cream);
-    padding: 35px;
-    border-radius: 15px;
-    height: 100%;
+.review-card:hover {
+    transform:translateY(-7px);
+    box-shadow:0 15px 35px #123c3a15;
 }
 
-.testimonial-stars {
-    color: #E7A83D;
-    letter-spacing: 4px;
-    margin-bottom: 18px;
+.stars {
+    color:#E8A83C;
+    letter-spacing:3px;
+    margin-bottom:15px;
 }
 
-.testimonial-card p {
-    font-size: 14px;
-    line-height: 1.9;
-    font-style: italic;
+.review-card p {
+    font-size:14px;
+    line-height:1.9;
+    font-style:italic;
 }
 
-.testimonial-card h5 {
-    color: var(--navy);
-    font-size: 15px;
-    font-weight: 800;
-    margin-top: 20px;
-}
-
-.testimonial-card small {
-    color: #89869D;
+.review-card h5 {
+    color:var(--primary);
+    font-size:15px;
+    font-weight:800;
 }
 
 /* PRICING */
 
-.pricing-section {
-    background: var(--cream);
-}
+.pricing {background:var(--peach);}
 
 .price-card {
-    background: white;
-    border-radius: 15px;
-    padding: 35px 25px;
-    height: 100%;
-    border: 1px solid #EAE7F2;
-    transition: .3s;
+    background:white;
+    border-radius:18px;
+    padding:35px 28px;
+    height:100%;
+    transition:.4s;
 }
 
-.price-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(23,21,45,.1);
-}
+.price-card:hover {transform:translateY(-9px);}
 
 .price-card.featured {
-    background: var(--navy);
-    color: white;
-    border-color: var(--navy);
+    background:var(--primary);
+    color:white;
 }
 
 .price-card h3 {
-    color: var(--navy);
-    font-size: 22px;
-    font-weight: 800;
+    font-size:22px;
+    font-weight:800;
+    color:var(--primary);
 }
 
-.price-card.featured h3 {
-    color: white;
-}
+.price-card.featured h3 {color:white;}
 
 .price-card p {
-    font-size: 13px;
-    line-height: 1.8;
+    font-size:13px;
+    line-height:1.8;
 }
 
-.price-card.featured p {
-    color: #C6C3D7;
+.price-card.featured p {color:#D2E0D8;}
+
+.price-value {
+    font-size:25px;
+    font-weight:800;
+    color:var(--orange);
+    margin:25px 0;
 }
 
-.price-amount {
-    font-size: 30px;
-    font-weight: 800;
-    color: var(--purple);
-    margin: 22px 0;
+.price-list {
+    list-style:none;
+    padding:0;
+    margin:20px 0;
 }
 
-.price-card.featured .price-amount {
-    color: var(--coral);
+.price-list li {
+    padding:11px 0;
+    border-bottom:1px solid #eee;
+    font-size:13px;
 }
 
-.price-features {
-    list-style: none;
-    padding: 0;
-    margin: 25px 0;
+.price-card.featured .price-list li {
+    border-color:#ffffff25;
+    color:#DCE8DF;
 }
 
-.price-features li {
-    padding: 10px 0;
-    border-bottom: 1px solid #eee;
-    font-size: 13px;
-}
-
-.price-card.featured .price-features li {
-    border-color: rgba(255,255,255,.15);
-    color: #E5E1F0;
-}
-
-.price-features i {
-    color: var(--purple);
-    margin-right: 9px;
+.price-list i {
+    color:var(--orange);
+    margin-right:8px;
 }
 
 /* FAQ */
 
-.faq-section {
-    background: white;
-}
+.faq {background:var(--cream);}
 
 .accordion-item {
-    border: 1px solid #EAE7F2 !important;
-    border-radius: 10px !important;
-    margin-bottom: 12px;
-    overflow: hidden;
+    border:1px solid #E6EDE4!important;
+    border-radius:12px!important;
+    overflow:hidden;
+    margin-bottom:12px;
 }
 
 .accordion-button {
-    font-weight: 700;
-    color: var(--navy);
-    padding: 20px;
-    box-shadow: none !important;
+    font-weight:700;
+    color:var(--primary);
+    padding:20px;
+    box-shadow:none!important;
 }
 
 .accordion-button:not(.collapsed) {
-    background: var(--lavender);
-    color: var(--purple);
+    background:var(--peach);
+    color:var(--primary);
 }
 
 .accordion-body {
-    line-height: 1.9;
-    font-size: 14px;
+    font-size:14px;
+    line-height:1.9;
 }
 
 /* CTA */
 
-.cta-section {
-    background:
-        linear-gradient(rgba(23,21,45,.87),rgba(23,21,45,.92)),
-        url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1800&q=85')
-        center/cover;
-    text-align: center;
-    color: white;
+.cta {
+    background:linear-gradient(110deg,#123C3A,#205B53);
+    text-align:center;
+    color:white;
+    position:relative;
+    overflow:hidden;
 }
 
-.cta-section h2 {
-    color: white;
-    font-size: clamp(2.3rem,4vw,3.7rem);
+.cta::before {
+    content:"✿";
+    position:absolute;
+    font-size:250px;
+    color:#ffffff09;
+    top:-80px;
+    left:5%;
 }
 
-.cta-section p {
-    max-width: 650px;
-    margin: 20px auto 30px;
-    color: #D0CDE0;
-    line-height: 1.9;
+.cta h2 {
+    font-size:clamp(32px,5vw,52px);
+    font-weight:800;
+    color:white;
+}
+
+.cta p {
+    max-width:650px;
+    margin:20px auto 30px;
+    line-height:1.9;
+    color:#D2E0D8;
 }
 
 /* CONTACT */
 
-.contact-section {
-    background: var(--cream);
+.contact {background:#F3F7F0;}
+
+.contact-info,
+.booking-box {
+    padding:35px;
+    border-radius:18px;
+    height:100%;
 }
 
-.contact-info {
-    background: white;
-    padding: 35px;
-    height: 100%;
-    border-radius: 15px;
+.contact-info {background:white;}
+
+.contact-info h3,
+.booking-box h3 {
+    font-weight:800;
+    margin-bottom:20px;
 }
 
-.contact-info h3 {
-    color: var(--navy);
-    font-weight: 800;
-    margin-bottom: 20px;
-}
+.contact-info h3 {color:var(--primary);}
 
 .contact-item {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    margin: 23px 0;
+    display:flex;
+    gap:15px;
+    align-items:center;
+    margin:23px 0;
 }
 
 .contact-icon {
-    width: 45px;
-    min-width: 45px;
-    height: 45px;
-    background: var(--lavender);
-    color: var(--purple);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    font-size: 19px;
+    width:45px;
+    height:45px;
+    min-width:45px;
+    background:var(--peach);
+    color:var(--primary);
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font-size:20px;
 }
 
 .contact-item h5 {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--navy);
-    margin: 0 0 5px;
+    font-size:14px;
+    font-weight:800;
+    color:var(--primary);
+    margin:0 0 5px;
 }
 
-.contact-item p {
-    font-size: 13px;
-    margin: 0;
-}
+.contact-item p {font-size:13px;margin:0;}
 
-.contact-item a {
-    color: var(--text);
-    text-decoration: none;
-}
+.contact-item a {color:var(--text);text-decoration:none;}
 
 .booking-box {
-    background: var(--navy);
-    padding: 38px;
-    border-radius: 15px;
-    color: white;
+    background:var(--primary);
+    color:white;
 }
 
-.booking-box h3 {
-    color: white;
-    font-weight: 800;
-    margin-bottom: 10px;
-}
+.booking-box h3 {color:white;}
 
-.booking-box > p {
-    color: #C6C3D7;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
+.booking-box > p {color:#D2E0D8;font-size:13px;}
 
 .booking-box label {
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 7px;
-    color: #E3E0EF;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:7px;
 }
 
 .booking-box .form-control,
 .booking-box .form-select {
-    padding: 13px;
-    font-size: 13px;
-    border: 1px solid rgba(255,255,255,.18);
-    background: rgba(255,255,255,.08);
-    color: white;
-    border-radius: 8px;
+    padding:13px;
+    background:#ffffff12;
+    color:white;
+    border:1px solid #ffffff35;
+    border-radius:9px;
+    font-size:13px;
 }
 
-.booking-box .form-control::placeholder {
-    color: #AAA6C2;
-}
+.booking-box .form-control::placeholder {color:#CFDCD5;}
 
 .booking-box .form-select option {
-    background: var(--navy);
-    color: white;
+    background:var(--primary);
+    color:white;
 }
 
 .booking-box .form-control:focus,
 .booking-box .form-select:focus {
-    border-color: var(--coral);
-    box-shadow: none;
+    border-color:var(--orange);
+    box-shadow:0 0 0 3px #E8795230;
 }
 
-.booking-box .yoga-btn {
-    width: 100%;
-    margin-top: 15px;
-}
+.booking-box button {width:100%;margin-top:10px;}
 
 /* FOOTER */
 
 .footer {
-    background: #111020;
-    color: white;
-    padding: 55px 0 25px;
+    background:#0D2E2C;
+    color:white;
+    padding:55px 0 20px;
+    text-align:center;
 }
 
 .footer-brand {
-    font-size: 26px;
-    font-weight: 800;
-    color: white;
+    font-size:27px;
+    font-weight:800;
+    color:white;
 }
 
-.footer-brand span {
-    color: var(--coral);
-}
+.footer-brand span {color:var(--orange);}
 
 .footer p {
-    color: #AAA8BD;
-    font-size: 13px;
-    line-height: 1.9;
+    color:#C5D5CB;
+    font-size:13px;
+    line-height:1.9;
 }
 
 .footer-links a {
-    display: inline-block;
-    margin: 7px 12px;
-    color: #D1CEE0;
-    font-size: 13px;
-    text-decoration: none;
+    display:inline-block;
+    color:#D2E0D8;
+    text-decoration:none;
+    font-size:13px;
+    margin:8px 12px;
 }
 
-.footer-links a:hover {
-    color: var(--coral);
+.footer-links a:hover {color:var(--orange);}
+
+.social-links a {
+    width:42px;
+    height:42px;
+    display:inline-grid;
+    place-items:center;
+    background:#ffffff15;
+    border-radius:50%;
+    color:white;
+    margin:5px;
+    text-decoration:none;
+    transition:.3s;
 }
 
-.footer-social a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    background: #282640;
-    color: white;
-    text-decoration: none;
-    border-radius: 10px;
-    margin: 5px;
-}
-
-.footer-social a:hover {
-    background: var(--purple);
+.social-links a:hover {
+    background:var(--orange);
+    transform:translateY(-5px);
 }
 
 /* WHATSAPP */
 
 .whatsapp-float {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    width: 59px;
-    height: 59px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #25D366;
-    color: white;
-    font-size: 29px;
-    z-index: 999;
-    text-decoration: none;
-    box-shadow: 0 6px 25px rgba(0,0,0,.2);
-    transition: .3s;
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#25D366;
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:30px;
+    z-index:999;
+    text-decoration:none;
+    box-shadow:0 8px 25px #0003;
+    animation:pulse 2s infinite;
 }
 
-.whatsapp-float:hover {
-    color: white;
-    transform: scale(1.1);
-}
+.whatsapp-float:hover {color:white;transform:scale(1.1);}
 
 /* ANIMATIONS */
 
 .reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity .8s ease, transform .8s ease;
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity .8s ease,transform .8s ease;
 }
 
 .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-18px);}
+}
+
+@keyframes fadeUp {
+    from {opacity:0;transform:translateY(35px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeDown {
+    from {opacity:0;transform:translateY(-20px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes zoomIn {
+    from {opacity:0;transform:scale(.9);}
+    to {opacity:1;transform:scale(1);}
+}
+
+@keyframes pulse {
+    0% {box-shadow:0 0 0 0 #25D36680;}
+    70% {box-shadow:0 0 0 14px #25D36600;}
+    100% {box-shadow:0 0 0 0 #25D36600;}
 }
 
 @media(prefers-reduced-motion:reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
+    *,*::before,*::after {
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
     }
-    .reveal {
-        opacity: 1;
-        transform: none;
-    }
+    .reveal {opacity:1;transform:none;}
 }
 
 /* RESPONSIVE */
 
 @media(max-width:991px) {
-    .main-navbar .navbar-collapse {
-        padding-top: 20px;
-    }
-
-    .main-navbar .nav-link {
-        margin: 8px 0;
-    }
-
-    .hero {
-        padding-top: 115px;
-    }
-
-    .hero-image {
-        margin-top: 40px;
-    }
-
-    .about-text {
-        padding: 40px 0 0;
-    }
+    .navbar-collapse {padding:18px 0;}
+    .navbar .nav-link {padding:10px!important;}
+    .hero {padding-top:125px;}
+    .hero-image {height:450px;}
+    .about-content {padding-top:35px;}
 }
 
 @media(max-width:767px) {
-    section {
-        padding: 70px 0;
-    }
+    section {padding:70px 0;}
+    .hero {padding:120px 0 75px;}
+    .hero h1 {font-size:49px;letter-spacing:-2px;}
+    .hero-image {height:390px;}
+    .hero-badge {left:0;bottom:30px;}
+    .hero-trust {gap:12px;}
+    .stat h2 {font-size:27px;}
+    .stat p {font-size:10px;}
+    .stat {padding:12px 3px;}
+    .about-image {height:370px;}
+    .benefit-photo {height:370px;}
+    .gallery-image {height:180px;}
+    .contact-info,.booking-box {padding:25px 20px;}
+    .hero-buttons .btn-yoga {margin:6px 0;}
+}
 
-    .hero {
-        padding: 110px 0 70px;
-    }
-
-    .hero h1 {
-        font-size: 3.15rem;
-        letter-spacing: -2px;
-    }
-
-    .hero-image img {
-        height: 390px;
-    }
-
-    .hero-float {
-        left: 0;
-        bottom: 30px;
-    }
-
-    .stat h2 {
-        font-size: 27px;
-    }
-
-    .stat p {
-        font-size: 10px;
-    }
-
-    .stat {
-        padding: 12px 3px;
-    }
-
-    .about-photo img,
-    .benefit-image img {
-        height: 370px;
-    }
-
-    .about-badge {
-        right: 0;
-    }
-
-    .schedule-table td,
-    .schedule-table th {
-        padding: 13px;
-    }
-
-    .gallery-img {
-        height: 190px;
-    }
-
-    .booking-box,
-    .contact-info {
-        padding: 25px 20px;
-    }
+@media(max-width:380px) {
+    .hero h1 {font-size:42px;}
+    .brand {font-size:21px;}
 }
 </style>
 </head>
@@ -1057,38 +962,31 @@ section {
 
 <!-- NAVIGATION -->
 
-<nav class="navbar navbar-expand-lg fixed-top main-navbar">
+<nav class="navbar navbar-expand-lg fixed-top">
 <div class="container">
 
 <a href="#home" class="brand">
-    YogaWith<span>Shalaka</span>
-    <small>MOVE • BREATHE • TRANSFORM</small>
+YogaWith<span>Shalaka</span>
+<small>MOVE • BREATHE • TRANSFORM</small>
 </a>
 
 <button class="navbar-toggler border-0 shadow-none"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#mainMenu"
-        aria-label="Toggle navigation">
-    <i class="bi bi-list fs-1" style="color:#17152D"></i>
+data-bs-toggle="collapse" data-bs-target="#mainMenu"
+aria-label="Toggle navigation">
+<i class="bi bi-list fs-1" style="color:#123C3A"></i>
 </button>
 
 <div class="collapse navbar-collapse" id="mainMenu">
 <ul class="navbar-nav ms-auto align-items-lg-center">
-
 <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
 <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
 <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
 <li class="nav-item"><a class="nav-link" href="#schedule">Schedule</a></li>
 <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
 <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-
 <li class="nav-item ms-lg-2">
-<a class="nav-link nav-cta" href="<?= htmlspecialchars(whatsappLink('Hello Shalaka! I would like to book a yoga session.')) ?>" target="_blank" rel="noopener">
-Book a Session <i class="bi bi-arrow-up-right"></i>
-</a>
+<a class="nav-link nav-cta" href="<?= htmlspecialchars(yogaWhatsApp('Hello Shalaka! I want to book a yoga session.')) ?>" target="_blank" rel="noopener">Book a Session ↗</a>
 </li>
-
 </ul>
 </div>
 </div>
@@ -1103,32 +1001,31 @@ Book a Session <i class="bi bi-arrow-up-right"></i>
 
 <div class="col-lg-6 hero-content">
 
-<div class="hero-label">
-<i class="bi bi-flower1"></i>
-YOUR JOURNEY TO WELLNESS
+<div class="hero-tag">
+<i class="bi bi-flower1"></i> YOUR JOURNEY TO WELLNESS
 </div>
 
 <h1>
-Find Your<br>
-Balance.<br>
-<span>Find Yourself.</span>
+Discover Your<br>
+Inner <span>Balance.</span><br>
+Live Better.
 </h1>
 
 <p class="hero-description">
 A healthier body. A calmer mind. A happier you.
 Experience the transformative power of yoga with
-Shalaka's expert guidance and personal attention.
+Shalaka's guidance and personal attention.
 </p>
 
-<a href="<?= htmlspecialchars(whatsappLink('Hello Shalaka! I am interested in joining your yoga classes.')) ?>"
-   class="yoga-btn yoga-btn-coral"
-   target="_blank" rel="noopener">
+<div class="hero-buttons">
+<a href="<?= htmlspecialchars(yogaWhatsApp('Hello Shalaka! I would like to join your yoga classes.')) ?>" class="btn-yoga" target="_blank" rel="noopener">
 Start Your Journey <i class="bi bi-arrow-up-right"></i>
 </a>
 
-<a href="#programs" class="yoga-btn yoga-btn-outline ms-2">
+<a href="#programs" class="btn-yoga btn-light-yoga ms-2">
 Explore Programs
 </a>
+</div>
 
 <div class="hero-trust">
 <span><i class="bi bi-patch-check-fill"></i> 10+ Years Experience</span>
@@ -1140,11 +1037,11 @@ Explore Programs
 <div class="col-lg-6 hero-image-wrap">
 <img class="hero-image"
 src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1100&q=85"
-alt="Yoga practice and wellness">
+alt="Yoga and wellness practice">
 
-<div class="hero-float">
+<div class="hero-badge">
 <strong>2000+</strong>
-<small>People Trained With Care</small>
+<small>People Trained</small>
 </div>
 </div>
 
@@ -1153,61 +1050,52 @@ alt="Yoga practice and wellness">
 </section>
 
 
-<!-- STATISTICS -->
+<!-- STATS -->
 
-<section class="stats">
+<div class="stats">
 <div class="container">
 <div class="row">
-
 <div class="col-4 stat">
 <h2>10+</h2>
 <p>Years Experience</p>
 </div>
-
 <div class="col-4 stat">
 <h2>2000+</h2>
 <p>People Trained</p>
 </div>
-
 <div class="col-4 stat">
 <h2>100%</h2>
-<p>Passion & Dedication</p>
-</div>
-
+<p>Dedication</p>
 </div>
 </div>
-</section>
+</div>
+</div>
 
 
 <!-- ABOUT -->
 
-<section class="about-section" id="about">
+<section class="about" id="about">
 <div class="container">
-<div class="row align-items-center">
+<div class="row align-items-center g-5">
 
 <div class="col-lg-6 reveal">
-<div class="about-photo">
+<div class="about-image-wrap">
+<img class="about-image"
+src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=1000&q=85"
+alt="Yoga trainer and wellness">
 
-<img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=1000&q=85"
-alt="Yoga and mindful movement">
-
-<div class="about-badge">
+<div class="about-stamp">
 <strong>10+</strong>
 Years of Experience
 </div>
-
 </div>
 </div>
 
-<div class="col-lg-6 about-text reveal">
-
+<div class="col-lg-6 about-content reveal">
 <span class="section-tag">ABOUT SHALAKA</span>
+<h2 class="section-heading">Helping You Discover Your Best Self.</h2>
 
-<h2 class="section-heading">
-Helping You Discover the Best Version of Yourself.
-</h2>
-
-<p class="mt-4">
+<p>
 Namaste! I am Shalaka, a dedicated yoga trainer with
 over 10 years of experience in guiding people towards
 healthier and more balanced lifestyles.
@@ -1215,37 +1103,19 @@ healthier and more balanced lifestyles.
 
 <p>
 Having trained more than 2,000 people, I believe
-that yoga is a journey of self-discovery. It is about
+yoga is a journey of self-discovery. It is about
 understanding your body, connecting with your breath
 and finding peace within.
 </p>
 
-<div class="about-feature">
-<i class="bi bi-award"></i>
-Over a decade of yoga training experience
+<div class="about-point"><i class="bi bi-award"></i> 10+ years of yoga training experience</div>
+<div class="about-point"><i class="bi bi-people"></i> More than 2,000 people trained</div>
+<div class="about-point"><i class="bi bi-person-check"></i> Guidance for different experience levels</div>
+<div class="about-point"><i class="bi bi-heart"></i> Positive and supportive environment</div>
+
+<a href="<?= htmlspecialchars(yogaWhatsApp('Hello Shalaka! I would like to know more about your yoga classes.')) ?>" class="btn-yoga mt-3" target="_blank" rel="noopener">Connect With Shalaka <i class="bi bi-arrow-right"></i></a>
 </div>
 
-<div class="about-feature">
-<i class="bi bi-people"></i>
-More than 2,000 people trained
-</div>
-
-<div class="about-feature">
-<i class="bi bi-person-check"></i>
-Guidance for different experience levels
-</div>
-
-<div class="about-feature">
-<i class="bi bi-heart"></i>
-A positive and supportive learning environment
-</div>
-
-<a href="<?= htmlspecialchars(whatsappLink('Hello Shalaka! I would love to learn more about your yoga journey.')) ?>"
-class="yoga-btn mt-3" target="_blank" rel="noopener">
-Know More About Shalaka <i class="bi bi-arrow-right"></i>
-</a>
-
-</div>
 </div>
 </div>
 </section>
@@ -1253,16 +1123,13 @@ Know More About Shalaka <i class="bi bi-arrow-right"></i>
 
 <!-- PROGRAMS -->
 
-<section class="programs-section" id="programs">
+<section class="programs" id="programs">
 <div class="container">
 
 <div class="text-center mb-5 reveal">
-<span class="section-tag">OUR YOGA PROGRAMS</span>
-<h2 class="section-heading">Explore Your Path to Wellness</h2>
-<p class="section-subtitle">
-Discover different yoga practices designed to support
-your journey towards a healthier lifestyle.
-</p>
+<span class="section-tag">YOGA PROGRAMS</span>
+<h2 class="section-heading">Find Your Perfect Practice</h2>
+<p class="section-subtitle">Explore yoga practices designed to support your journey towards better wellbeing.</p>
 </div>
 
 <div class="row g-4">
@@ -1271,7 +1138,7 @@ your journey towards a healthier lifestyle.
 <div class="program-card">
 <div class="program-icon"><i class="bi bi-flower1"></i></div>
 <h3>Beginner Yoga</h3>
-<p>Start with foundational postures, basic movements and guided yoga practice at your own pace.</p>
+<p>Learn basic yoga postures, movements and breathing techniques at your own pace.</p>
 </div>
 </div>
 
@@ -1279,7 +1146,7 @@ your journey towards a healthier lifestyle.
 <div class="program-card">
 <div class="program-icon"><i class="bi bi-sun"></i></div>
 <h3>Surya Namaskar</h3>
-<p>Explore traditional sun salutations with guided movement, breathing and posture techniques.</p>
+<p>Explore traditional sun salutations through guided movement and breathing.</p>
 </div>
 </div>
 
@@ -1287,7 +1154,7 @@ your journey towards a healthier lifestyle.
 <div class="program-card">
 <div class="program-icon"><i class="bi bi-wind"></i></div>
 <h3>Pranayama</h3>
-<p>Learn mindful breathing techniques and develop better breath awareness.</p>
+<p>Practice mindful breathing and develop better breath awareness.</p>
 </div>
 </div>
 
@@ -1295,7 +1162,7 @@ your journey towards a healthier lifestyle.
 <div class="program-card">
 <div class="program-icon"><i class="bi bi-brightness-high"></i></div>
 <h3>Meditation</h3>
-<p>Explore mindfulness and relaxation through guided meditation practice.</p>
+<p>Discover mindfulness and relaxation through guided meditation.</p>
 </div>
 </div>
 
@@ -1303,7 +1170,7 @@ your journey towards a healthier lifestyle.
 <div class="program-card">
 <div class="program-icon"><i class="bi bi-activity"></i></div>
 <h3>Daily Wellness Yoga</h3>
-<p>Build a regular practice focused on mobility, flexibility and overall wellbeing.</p>
+<p>Build a regular practice focused on flexibility, mobility and wellbeing.</p>
 </div>
 </div>
 
@@ -1322,60 +1189,41 @@ your journey towards a healthier lifestyle.
 
 <!-- BENEFITS -->
 
-<section class="benefits-section" id="benefits">
+<section class="benefits">
 <div class="container">
-<div class="row align-items-center">
+<div class="row align-items-center g-5">
 
 <div class="col-lg-6 reveal">
+<span class="section-tag">WHY YOGA</span>
+<h2 class="section-heading">More Than Exercise. A Way of Living.</h2>
 
-<span class="section-tag">WHY PRACTICE YOGA</span>
+<p class="mt-3">Yoga combines movement, breathing and awareness to support a balanced lifestyle.</p>
 
-<h2 class="section-heading">
-More Than Exercise. A Way of Living.
-</h2>
-
-<p class="mt-3">
-Yoga brings together movement, breathing and awareness.
-A consistent practice can help support your overall wellbeing.
-</p>
-
-<div class="benefit-row">
+<div class="benefit-item">
 <div class="benefit-icon"><i class="bi bi-person-arms-up"></i></div>
-<div>
-<h4>Improve Flexibility</h4>
-<p>Support mobility and develop better body awareness.</p>
-</div>
+<div><h4>Improve Flexibility</h4><p>Support mobility and develop better body awareness.</p></div>
 </div>
 
-<div class="benefit-row">
+<div class="benefit-item">
 <div class="benefit-icon"><i class="bi bi-lightning"></i></div>
-<div>
-<h4>Strength & Balance</h4>
-<p>Build strength, stability and coordination.</p>
-</div>
+<div><h4>Strength & Balance</h4><p>Develop strength, stability and coordination.</p></div>
 </div>
 
-<div class="benefit-row">
+<div class="benefit-item">
 <div class="benefit-icon"><i class="bi bi-brain"></i></div>
-<div>
-<h4>Mindful Living</h4>
-<p>Make time for breathing, relaxation and mindfulness.</p>
-</div>
+<div><h4>Mindful Living</h4><p>Make time for breathing, relaxation and mindfulness.</p></div>
 </div>
 
-<div class="benefit-row">
+<div class="benefit-item">
 <div class="benefit-icon"><i class="bi bi-heart-pulse"></i></div>
-<div>
-<h4>Healthy Habits</h4>
-<p>Develop a consistent routine for a healthier lifestyle.</p>
+<div><h4>Healthy Habits</h4><p>Develop a consistent routine for a healthier lifestyle.</p></div>
 </div>
 </div>
 
-</div>
-
-<div class="col-lg-6 benefit-image reveal mt-4 mt-lg-0">
-<img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1100&q=85"
-alt="Peaceful meditation and yoga">
+<div class="col-lg-6 reveal">
+<img class="benefit-photo"
+src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=85"
+alt="Meditation and yoga">
 </div>
 
 </div>
@@ -1383,65 +1231,37 @@ alt="Peaceful meditation and yoga">
 </section>
 
 
-<!-- CLASS SCHEDULE -->
+<!-- SCHEDULE -->
 
-<section class="schedule-section" id="schedule">
+<section class="schedule" id="schedule">
 <div class="container">
 
 <div class="text-center mb-5 reveal">
-<span class="section-tag" style="color:var(--coral)">CLASS INFORMATION</span>
-<h2 class="section-heading">Find Time for Yourself</h2>
-<p class="section-subtitle">
-Get in touch to confirm available yoga sessions and batch timings.
-</p>
+<span class="section-tag" style="color:var(--peach)">CLASS INFORMATION</span>
+<h2 class="section-heading">Make Time for Yourself</h2>
+<p class="section-subtitle">Contact Shalaka to confirm available batches and timings.</p>
 </div>
 
 <div class="row justify-content-center reveal">
 <div class="col-lg-9">
 
-<div class="schedule-table table-responsive">
+<div class="schedule-box table-responsive">
 <table class="table">
 <thead>
-<tr>
-<th>Day</th>
-<th>Session</th>
-<th>Timing</th>
-<th>Availability</th>
-</tr>
+<tr><th>Days</th><th>Program</th><th>Timing</th><th>Details</th></tr>
 </thead>
-
 <tbody>
-<tr>
-<td>Monday – Friday</td>
-<td>Yoga Classes</td>
-<td>Contact for timing</td>
-<td>Enquire</td>
-</tr>
-<tr>
-<td>Saturday</td>
-<td>Yoga Practice</td>
-<td>Contact for timing</td>
-<td>Enquire</td>
-</tr>
-<tr>
-<td>Sunday</td>
-<td>Schedule Enquiry</td>
-<td>Contact for details</td>
-<td>Enquire</td>
-</tr>
+<tr><td>Monday – Friday</td><td>Yoga Classes</td><td>Enquire</td><td>Contact Shalaka</td></tr>
+<tr><td>Saturday</td><td>Yoga Practice</td><td>Enquire</td><td>Contact Shalaka</td></tr>
+<tr><td>Sunday</td><td>Special Sessions</td><td>Enquire</td><td>Ask for availability</td></tr>
 </tbody>
 </table>
 </div>
 
-<p class="schedule-note">
-* These are enquiry details, not confirmed class timings. Contact Shalaka for the latest schedule.
-</p>
+<p class="schedule-note">* Please confirm actual class timings and availability directly with Shalaka.</p>
 
 <div class="text-center mt-4">
-<a href="<?= htmlspecialchars(whatsappLink('Hello Shalaka! Please share your yoga class schedule and available timings.')) ?>"
-target="_blank" rel="noopener" class="yoga-btn yoga-btn-coral">
-Check Available Batches <i class="bi bi-arrow-right"></i>
-</a>
+<a href="<?= htmlspecialchars(yogaWhatsApp('Hello Shalaka! Please share your yoga class schedule and timings.')) ?>" class="btn-yoga" target="_blank" rel="noopener">Check Class Timings <i class="bi bi-arrow-right"></i></a>
 </div>
 
 </div>
@@ -1452,67 +1272,33 @@ Check Available Batches <i class="bi bi-arrow-right"></i>
 
 <!-- GALLERY -->
 
-<section class="gallery-section" id="gallery">
+<section class="gallery" id="gallery">
 <div class="container">
 
 <div class="text-center mb-5 reveal">
-<span class="section-tag">OUR GALLERY</span>
-<h2 class="section-heading">Moments of Mindfulness</h2>
-<p class="section-subtitle">
-A glimpse into the world of yoga, movement and mindful living.
-</p>
+<span class="section-tag">GALLERY</span>
+<h2 class="section-heading">A Glimpse Into Mindful Living</h2>
+<p class="section-subtitle">Discover the beauty of movement, relaxation and yoga.</p>
 </div>
 
 <div class="row g-3">
-
+<?php
+$gallery = [
+    ['https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=85','Yoga practice'],
+    ['https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=700&q=85','Yoga posture'],
+    ['https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=85','Meditation'],
+    ['https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=85','Yoga exercise'],
+    ['https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=700&q=85','Yoga wellness'],
+    ['https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?auto=format&fit=crop&w=700&q=85','Mindful movement']
+];
+foreach($gallery as $photo):
+?>
 <div class="col-6 col-lg-4 reveal">
 <div class="gallery-item">
-<img class="gallery-img"
-src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=85"
-alt="Yoga practice">
+<img class="gallery-image" src="<?= htmlspecialchars($photo[0]) ?>" alt="<?= htmlspecialchars($photo[1]) ?>" loading="lazy">
 </div>
 </div>
-
-<div class="col-6 col-lg-4 reveal">
-<div class="gallery-item">
-<img class="gallery-img"
-src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=700&q=85"
-alt="Yoga posture">
-</div>
-</div>
-
-<div class="col-6 col-lg-4 reveal">
-<div class="gallery-item">
-<img class="gallery-img"
-src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=85"
-alt="Meditation">
-</div>
-</div>
-
-<div class="col-6 col-lg-4 reveal">
-<div class="gallery-item">
-<img class="gallery-img"
-src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=85"
-alt="Yoga exercise">
-</div>
-</div>
-
-<div class="col-6 col-lg-4 reveal">
-<div class="gallery-item">
-<img class="gallery-img"
-src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=700&q=85"
-alt="Yoga and wellness">
-</div>
-</div>
-
-<div class="col-6 col-lg-4 reveal">
-<div class="gallery-item">
-<img class="gallery-img"
-src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?auto=format&fit=crop&w=700&q=85"
-alt="Mindful yoga">
-</div>
-</div>
-
+<?php endforeach; ?>
 </div>
 
 </div>
@@ -1521,72 +1307,49 @@ alt="Mindful yoga">
 
 <!-- TESTIMONIALS -->
 
-<section class="testimonial-section" id="testimonials">
+<section class="testimonials" id="testimonials">
 <div class="container">
 
 <div class="text-center mb-5 reveal">
 <span class="section-tag">STUDENT EXPERIENCES</span>
 <h2 class="section-heading">Every Journey Is Special</h2>
-<p class="section-subtitle">
-Real experiences from people who have been part of the yoga journey.
-</p>
+<p class="section-subtitle">Share the positive experiences of people who have trained with Shalaka.</p>
 </div>
 
 <div class="row g-4">
 
+<?php
+$reviews = [
+    ['Student Name','Add a genuine review from a student about their experience with Shalaka.'],
+    ['Student Name','Add genuine feedback about the yoga sessions and learning experience.'],
+    ['Student Name','Add another real student experience and testimonial.']
+];
+foreach($reviews as $review):
+?>
 <div class="col-md-4 reveal">
-<div class="testimonial-card">
-<div class="testimonial-stars">★★★★★</div>
-<p>
-"Add a genuine student review here about their experience
-learning yoga with Shalaka."
-</p>
-<h5>Student Name</h5>
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"<?= htmlspecialchars($review[1]) ?>"</p>
+<h5><?= htmlspecialchars($review[0]) ?></h5>
 <small>Yoga Student</small>
 </div>
 </div>
-
-<div class="col-md-4 reveal">
-<div class="testimonial-card">
-<div class="testimonial-stars">★★★★★</div>
-<p>
-"Add a genuine testimonial describing the student's
-experience and personal journey."
-</p>
-<h5>Student Name</h5>
-<small>Yoga Student</small>
-</div>
-</div>
-
-<div class="col-md-4 reveal">
-<div class="testimonial-card">
-<div class="testimonial-stars">★★★★★</div>
-<p>
-"Add feedback from another student who has trained
-with Shalaka."
-</p>
-<h5>Student Name</h5>
-<small>Yoga Student</small>
-</div>
-</div>
+<?php endforeach; ?>
 
 </div>
-
 </div>
 </section>
 
 
 <!-- PACKAGES -->
 
-<section class="pricing-section" id="packages">
+<section class="pricing" id="packages">
 <div class="container">
 
 <div class="text-center mb-5 reveal">
-<span class="section-tag">YOGA PROGRAMS</span>
+<span class="section-tag">YOGA PLANS</span>
 <h2 class="section-heading">Choose Your Wellness Journey</h2>
-<p class="section-subtitle">
-Connect with Shalaka to find a suitable class and session plan.
-</p>
+<p class="section-subtitle">Contact Shalaka to find a suitable class and session plan.</p>
 </div>
 
 <div class="row g-4 justify-content-center">
@@ -1594,83 +1357,61 @@ Connect with Shalaka to find a suitable class and session plan.
 <div class="col-md-6 col-lg-4 reveal">
 <div class="price-card">
 <h3>Group Yoga</h3>
-<p>Learn and practice yoga in a group environment.</p>
-
-<div class="price-amount">Enquire Now</div>
-
-<ul class="price-features">
+<p>Practice and learn in a supportive group environment.</p>
+<div class="price-value">Enquire Now</div>
+<ul class="price-list">
 <li><i class="bi bi-check-circle-fill"></i> Guided yoga practice</li>
 <li><i class="bi bi-check-circle-fill"></i> Group learning</li>
 <li><i class="bi bi-check-circle-fill"></i> Instructor guidance</li>
 <li><i class="bi bi-check-circle-fill"></i> Regular practice</li>
 </ul>
-
-<a href="<?= htmlspecialchars(whatsappLink('Hello Shalaka! I am interested in group yoga classes. Please share details.')) ?>"
-class="yoga-btn yoga-btn-outline w-100" target="_blank" rel="noopener">
-Enquire About Classes
-</a>
+<a href="<?= htmlspecialchars(yogaWhatsApp('Hello Shalaka! Please share your group yoga class details.')) ?>" class="btn-yoga w-100" target="_blank" rel="noopener">Enquire Now</a>
 </div>
 </div>
 
 <div class="col-md-6 col-lg-4 reveal">
 <div class="price-card featured">
 <h3>Personal Yoga</h3>
-<p>Individual attention and a more personalized practice.</p>
-
-<div class="price-amount">Enquire Now</div>
-
-<ul class="price-features">
+<p>Individual attention and a personalized practice.</p>
+<div class="price-value">Enquire Now</div>
+<ul class="price-list">
 <li><i class="bi bi-check-circle-fill"></i> Individual attention</li>
 <li><i class="bi bi-check-circle-fill"></i> Guided sessions</li>
 <li><i class="bi bi-check-circle-fill"></i> Personal practice goals</li>
 <li><i class="bi bi-check-circle-fill"></i> Flexible discussion</li>
 </ul>
-
-<a href="<?= htmlspecialchars(whatsappLink('Hello Shalaka! I am interested in personal yoga sessions. Please share details.')) ?>"
-class="yoga-btn yoga-btn-coral w-100" target="_blank" rel="noopener">
-Enquire About Personal Yoga
-</a>
+<a href="<?= htmlspecialchars(yogaWhatsApp('Hello Shalaka! Please share your personal yoga session details.')) ?>" class="btn-yoga w-100" target="_blank" rel="noopener">Enquire Now</a>
 </div>
 </div>
 
 <div class="col-md-6 col-lg-4 reveal">
 <div class="price-card">
-<h3>Yoga for Beginners</h3>
-<p>Build confidence with foundational yoga guidance.</p>
-
-<div class="price-amount">Enquire Now</div>
-
-<ul class="price-features">
+<h3>Beginner Yoga</h3>
+<p>Start learning yoga with foundational guidance.</p>
+<div class="price-value">Enquire Now</div>
+<ul class="price-list">
 <li><i class="bi bi-check-circle-fill"></i> Beginner-friendly guidance</li>
 <li><i class="bi bi-check-circle-fill"></i> Basic yoga postures</li>
 <li><i class="bi bi-check-circle-fill"></i> Breathing awareness</li>
 <li><i class="bi bi-check-circle-fill"></i> Step-by-step learning</li>
 </ul>
-
-<a href="<?= htmlspecialchars(whatsappLink('Hello Shalaka! I am a beginner and interested in yoga classes. Please share details.')) ?>"
-class="yoga-btn yoga-btn-outline w-100" target="_blank" rel="noopener">
-Enquire About Beginner Yoga
-</a>
+<a href="<?= htmlspecialchars(yogaWhatsApp('Hello Shalaka! I am a beginner. Please share your yoga class details.')) ?>" class="btn-yoga w-100" target="_blank" rel="noopener">Enquire Now</a>
 </div>
 </div>
 
 </div>
-
 </div>
 </section>
 
 
 <!-- FAQ -->
 
-<section class="faq-section" id="faq">
+<section class="faq" id="faq">
 <div class="container">
 
 <div class="text-center mb-5 reveal">
-<span class="section-tag">COMMON QUESTIONS</span>
+<span class="section-tag">FAQ</span>
 <h2 class="section-heading">Frequently Asked Questions</h2>
-<p class="section-subtitle">
-Everything you need to know before beginning your yoga journey.
-</p>
 </div>
 
 <div class="row justify-content-center">
@@ -1680,76 +1421,50 @@ Everything you need to know before beginning your yoga journey.
 
 <div class="accordion-item">
 <h3 class="accordion-header">
-<button class="accordion-button" type="button"
-data-bs-toggle="collapse" data-bs-target="#faq1">
-Can beginners join yoga classes?
-</button>
+<button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">Can beginners join yoga classes?</button>
 </h3>
 <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#yogaFAQ">
-<div class="accordion-body">
-Yes. Beginners can enquire about suitable sessions and receive guidance based on their experience level.
-</div>
+<div class="accordion-body">Yes. Beginners can enquire about suitable sessions and receive guidance based on their experience level.</div>
 </div>
 </div>
 
 <div class="accordion-item">
 <h3 class="accordion-header">
-<button class="accordion-button collapsed" type="button"
-data-bs-toggle="collapse" data-bs-target="#faq2">
-Do I need prior yoga experience?
-</button>
+<button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">Do I need previous yoga experience?</button>
 </h3>
 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#yogaFAQ">
-<div class="accordion-body">
-No previous experience is necessary for beginner-level practice. Contact Shalaka to discuss the right starting point.
-</div>
+<div class="accordion-body">No previous experience is necessary for beginner-level practice. Contact Shalaka to discuss the right starting point.</div>
 </div>
 </div>
 
 <div class="accordion-item">
 <h3 class="accordion-header">
-<button class="accordion-button collapsed" type="button"
-data-bs-toggle="collapse" data-bs-target="#faq3">
-What should I bring to a yoga session?
-</button>
+<button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">What should I bring?</button>
 </h3>
 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#yogaFAQ">
-<div class="accordion-body">
-Comfortable clothing and a yoga mat are useful. Confirm any additional requirements with Shalaka before your session.
-</div>
+<div class="accordion-body">Comfortable clothing and a yoga mat are useful. Confirm any additional requirements with Shalaka.</div>
 </div>
 </div>
 
 <div class="accordion-item">
 <h3 class="accordion-header">
-<button class="accordion-button collapsed" type="button"
-data-bs-toggle="collapse" data-bs-target="#faq4">
-How can I book a yoga class?
-</button>
+<button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq4">How can I book a session?</button>
 </h3>
 <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#yogaFAQ">
-<div class="accordion-body">
-You can contact Shalaka through WhatsApp using the enquiry buttons on this website.
-</div>
+<div class="accordion-body">Use the WhatsApp buttons or booking form to contact Shalaka directly.</div>
 </div>
 </div>
 
 <div class="accordion-item">
 <h3 class="accordion-header">
-<button class="accordion-button collapsed" type="button"
-data-bs-toggle="collapse" data-bs-target="#faq5">
-Are online yoga sessions available?
-</button>
+<button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq5">Are online sessions available?</button>
 </h3>
 <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#yogaFAQ">
-<div class="accordion-body">
-Please contact Shalaka directly to confirm whether online sessions are currently available.
-</div>
+<div class="accordion-body">Please contact Shalaka to confirm whether online sessions are available.</div>
 </div>
 </div>
 
 </div>
-
 </div>
 </div>
 </div>
@@ -1758,50 +1473,33 @@ Please contact Shalaka directly to confirm whether online sessions are currently
 
 <!-- CTA -->
 
-<section class="cta-section">
+<section class="cta">
 <div class="container reveal">
-
-<span class="section-tag" style="color:var(--coral)">
-YOUR TIME IS NOW
-</span>
-
+<span class="section-tag" style="color:var(--peach)">YOUR TIME IS NOW</span>
 <h2>Make Yourself a Priority.</h2>
-
-<p>
-You deserve time to breathe, move and feel good.
-Take your first step towards a more mindful and healthier lifestyle.
-</p>
-
-<a href="<?= htmlspecialchars(whatsappLink('Hello Shalaka! I would like to start my yoga journey. Please guide me.')) ?>"
-class="yoga-btn yoga-btn-coral" target="_blank" rel="noopener">
-Start Your Yoga Journey <i class="bi bi-arrow-right"></i>
-</a>
-
+<p>You deserve time to breathe, move and feel good. Start your journey towards a more mindful lifestyle today.</p>
+<a href="<?= htmlspecialchars(yogaWhatsApp('Hello Shalaka! I want to start my yoga journey. Please guide me.')) ?>" class="btn-yoga" target="_blank" rel="noopener">Start Your Yoga Journey <i class="bi bi-arrow-right"></i></a>
 </div>
 </section>
 
 
-<!-- CONTACT & BOOKING -->
+<!-- CONTACT -->
 
-<section class="contact-section" id="contact">
+<section class="contact" id="contact">
 <div class="container">
 
 <div class="text-center mb-5 reveal">
 <span class="section-tag">GET IN TOUCH</span>
-<h2 class="section-heading">Let's Start Something Beautiful</h2>
-<p class="section-subtitle">
-Have questions? Send an enquiry and connect with Shalaka.
-</p>
+<h2 class="section-heading">Let's Begin Your Journey</h2>
+<p class="section-subtitle">Have questions? Send an enquiry and connect with Shalaka.</p>
 </div>
 
 <div class="row g-4">
 
 <div class="col-lg-5 reveal">
 <div class="contact-info">
-
 <h3>Connect With Shalaka</h3>
-
-<p>Get in touch for class details, timings and registration.</p>
+<p>Contact us for class details, availability and registration.</p>
 
 <div class="contact-item">
 <div class="contact-icon"><i class="bi bi-whatsapp"></i></div>
@@ -1813,55 +1511,40 @@ Have questions? Send an enquiry and connect with Shalaka.
 
 <div class="contact-item">
 <div class="contact-icon"><i class="bi bi-chat-dots"></i></div>
-<div>
-<h5>Class Enquiries</h5>
-<p>Ask about available yoga sessions.</p>
-</div>
+<div><h5>Class Enquiries</h5><p>Ask about available yoga sessions.</p></div>
 </div>
 
 <div class="contact-item">
 <div class="contact-icon"><i class="bi bi-calendar-check"></i></div>
-<div>
-<h5>Book a Session</h5>
-<p>Contact Shalaka to discuss a suitable time.</p>
-</div>
+<div><h5>Book a Session</h5><p>Discuss a suitable time with Shalaka.</p></div>
 </div>
 
-<a href="<?= htmlspecialchars(whatsappLink()) ?>"
-target="_blank" rel="noopener" class="yoga-btn mt-3">
-<i class="bi bi-whatsapp"></i> Chat on WhatsApp
-</a>
-
+<a href="<?= htmlspecialchars(yogaWhatsApp()) ?>" class="btn-yoga mt-3" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Chat on WhatsApp</a>
 </div>
 </div>
 
 <div class="col-lg-7 reveal">
 <div class="booking-box">
-
 <h3>Book Your Yoga Enquiry</h3>
-<p>Fill in your details and continue directly to WhatsApp.</p>
+<p>Enter your details and continue to WhatsApp.</p>
 
 <form id="bookingForm">
-
 <div class="row g-3">
 
 <div class="col-md-6">
 <label for="name">Your Name *</label>
-<input type="text" class="form-control" id="name"
-placeholder="Enter your name" required>
+<input type="text" class="form-control" id="name" placeholder="Enter your name" required>
 </div>
 
 <div class="col-md-6">
 <label for="phone">Mobile Number *</label>
-<input type="tel" class="form-control" id="phone"
-placeholder="Enter mobile number"
-pattern="[0-9+\s-]{10,15}" required>
+<input type="tel" class="form-control" id="phone" placeholder="Enter mobile number" pattern="[0-9+\s-]{10,15}" required>
 </div>
 
 <div class="col-12">
 <label for="program">Interested In *</label>
 <select class="form-select" id="program" required>
-<option value="">Select a yoga program</option>
+<option value="">Choose a program</option>
 <option>Beginner Yoga</option>
 <option>Group Yoga</option>
 <option>Personal Yoga</option>
@@ -1874,20 +1557,17 @@ pattern="[0-9+\s-]{10,15}" required>
 
 <div class="col-12">
 <label for="message">Your Message</label>
-<textarea class="form-control" id="message" rows="3"
-placeholder="Tell us what you are looking for"></textarea>
+<textarea class="form-control" id="message" rows="3" placeholder="Tell us what you are looking for"></textarea>
 </div>
 
 <div class="col-12">
-<button type="submit" class="yoga-btn yoga-btn-coral">
-Send Enquiry on WhatsApp
-<i class="bi bi-arrow-right"></i>
+<button type="submit" class="btn-yoga">
+Send Enquiry on WhatsApp <i class="bi bi-arrow-right"></i>
 </button>
 </div>
 
 </div>
 </form>
-
 </div>
 </div>
 
@@ -1901,16 +1581,9 @@ Send Enquiry on WhatsApp
 <footer class="footer">
 <div class="container">
 
-<div class="text-center">
+<div class="footer-brand">YogaWith<span>Shalaka</span></div>
 
-<div class="footer-brand">
-YogaWith<span>Shalaka</span>
-</div>
-
-<p class="mt-3">
-Move with purpose. Breathe with awareness.
-Live with balance.
-</p>
+<p class="mt-3">Move with purpose. Breathe with awareness. Live with balance.</p>
 
 <div class="footer-links">
 <a href="#home">Home</a>
@@ -1921,86 +1594,76 @@ Live with balance.
 <a href="#contact">Contact</a>
 </div>
 
-<div class="footer-social">
-<a href="<?= htmlspecialchars(whatsappLink()) ?>"
-target="_blank" rel="noopener" aria-label="WhatsApp">
-<i class="bi bi-whatsapp"></i>
-</a>
-
-<!-- Replace # with actual Instagram profile URL -->
-<a href="#" aria-label="Instagram">
-<i class="bi bi-instagram"></i>
-</a>
-
-<!-- Replace # with actual Facebook profile URL -->
-<a href="#" aria-label="Facebook">
-<i class="bi bi-facebook"></i>
-</a>
+<div class="social-links">
+<a href="<?= htmlspecialchars(yogaWhatsApp()) ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+<!-- Replace # with Shalaka's real Instagram URL -->
+<a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+<!-- Replace # with Shalaka's real Facebook URL -->
+<a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
 </div>
 
-<hr style="border-color:rgba(255,255,255,.15);">
+<hr style="border-color:#ffffff25">
 
-<p>
-© <?= date('Y') ?> YogaWithShalaka. All Rights Reserved.
-</p>
-
+<p>© <?= date('Y') ?> YogaWithShalaka. All Rights Reserved.</p>
 <p>Designed with care for mindful living.</p>
 
-</div>
 </div>
 </footer>
 
 
 <!-- FLOATING WHATSAPP -->
 
-<a href="<?= htmlspecialchars(whatsappLink()) ?>"
+<a href="<?= htmlspecialchars(yogaWhatsApp()) ?>"
 class="whatsapp-float"
 target="_blank"
 rel="noopener"
-aria-label="Contact YogaWithShalaka on WhatsApp">
+aria-label="Chat with Shalaka on WhatsApp">
 <i class="bi bi-whatsapp"></i>
 </a>
 
-
-<!-- JAVASCRIPT -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
 
-// Scroll animations
+// Scroll reveal animation
 
-const revealObserver = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
+        if(entry.isIntersecting) {
             entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
+            observer.unobserve(entry.target);
         }
     });
-}, { threshold: 0.12 });
+}, {threshold:0.12});
 
-document.querySelectorAll('.reveal').forEach(element => {
-    revealObserver.observe(element);
+document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
 });
 
 
-// Mobile navigation close
+// Navbar scroll effect
+
+window.addEventListener('scroll', () => {
+    document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+
+// Close mobile menu after navigation
 
 document.querySelectorAll('#mainMenu .nav-link').forEach(link => {
-    link.addEventListener('click', function() {
+    link.addEventListener('click', () => {
         const menu = document.getElementById('mainMenu');
-
-        if (menu.classList.contains('show')) {
+        if(menu.classList.contains('show')) {
             bootstrap.Collapse.getOrCreateInstance(menu).hide();
         }
     });
 });
 
 
-// Booking form to WhatsApp
+// WhatsApp booking form
 
 document.getElementById('bookingForm').addEventListener('submit', function(e) {
-
     e.preventDefault();
 
     const name = document.getElementById('name').value.trim();
@@ -2008,9 +1671,7 @@ document.getElementById('bookingForm').addEventListener('submit', function(e) {
     const program = document.getElementById('program').value;
     const message = document.getElementById('message').value.trim();
 
-    if (!name || !phone || !program) {
-        return;
-    }
+    if(!name || !phone || !program) return;
 
     const whatsappMessage =
         "Namaste Shalaka!\n\n" +
@@ -2018,27 +1679,12 @@ document.getElementById('bookingForm').addEventListener('submit', function(e) {
         "Name: " + name + "\n" +
         "Mobile: " + phone + "\n" +
         "Interested Program: " + program + "\n" +
-        "Message: " + (message || "No additional message") + "\n\n" +
-        "Please share further details.";
+        "Message: " + (message || "No additional message");
 
-    const url = "https://wa.me/919922941565?text=" +
-        encodeURIComponent(whatsappMessage);
+    const url = <?= json_encode($whatsappLink) ?> +
+        "?text=" + encodeURIComponent(whatsappMessage);
 
     window.open(url, '_blank', 'noopener');
-
-});
-
-
-// Navbar shadow
-
-window.addEventListener('scroll', function() {
-    const nav = document.querySelector('.main-navbar');
-
-    if (window.scrollY > 30) {
-        nav.style.boxShadow = '0 5px 25px rgba(23,21,45,.12)';
-    } else {
-        nav.style.boxShadow = '0 3px 20px rgba(23,21,45,.05)';
-    }
 });
 
 </script>
